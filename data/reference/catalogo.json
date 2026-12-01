@@ -1,0 +1,1330 @@
+{
+ "fuente": "Inside Airbnb, Madrid, instantánea 2026-09-17 (18620 alojamientos limpios)",
+ "n_anuncios": 18620,
+ "precio_mediano": 150.0,
+ "n_servicios_mediana": 27,
+ "barrios": [
+  {
+   "barrio": "Abrantes",
+   "distrito": "Carabanchel",
+   "latitud": 40.38266,
+   "longitud": -3.72797,
+   "n_anuncios": 37,
+   "precio_mediano": 76.33
+  },
+  {
+   "barrio": "Acacias",
+   "distrito": "Arganzuela",
+   "latitud": 40.4024,
+   "longitud": -3.70485,
+   "n_anuncios": 151,
+   "precio_mediano": 133.33
+  },
+  {
+   "barrio": "Adelfas",
+   "distrito": "Retiro",
+   "latitud": 40.40076,
+   "longitud": -3.67105,
+   "n_anuncios": 101,
+   "precio_mediano": 142.5
+  },
+  {
+   "barrio": "Aeropuerto",
+   "distrito": "Barajas",
+   "latitud": 40.46979,
+   "longitud": -3.57858,
+   "n_anuncios": 11,
+   "precio_mediano": 70.0
+  },
+  {
+   "barrio": "Aguilas",
+   "distrito": "Latina",
+   "latitud": 40.37998,
+   "longitud": -3.77119,
+   "n_anuncios": 43,
+   "precio_mediano": 67.33
+  },
+  {
+   "barrio": "Alameda de Osuna",
+   "distrito": "Barajas",
+   "latitud": 40.4555,
+   "longitud": -3.58854,
+   "n_anuncios": 26,
+   "precio_mediano": 116.02
+  },
+  {
+   "barrio": "Almagro",
+   "distrito": "Chamberí",
+   "latitud": 40.43306,
+   "longitud": -3.6944,
+   "n_anuncios": 173,
+   "precio_mediano": 171.73
+  },
+  {
+   "barrio": "Almenara",
+   "distrito": "Tetuán",
+   "latitud": 40.4709,
+   "longitud": -3.69198,
+   "n_anuncios": 168,
+   "precio_mediano": 136.0
+  },
+  {
+   "barrio": "Almendrales",
+   "distrito": "Usera",
+   "latitud": 40.38526,
+   "longitud": -3.7018,
+   "n_anuncios": 92,
+   "precio_mediano": 76.28
+  },
+  {
+   "barrio": "Aluche",
+   "distrito": "Latina",
+   "latitud": 40.39182,
+   "longitud": -3.75709,
+   "n_anuncios": 45,
+   "precio_mediano": 75.0
+  },
+  {
+   "barrio": "Ambroz",
+   "distrito": "Vicálvaro",
+   "latitud": 40.40695,
+   "longitud": -3.6078,
+   "n_anuncios": 9,
+   "precio_mediano": 64.0
+  },
+  {
+   "barrio": "Amposta",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.42751,
+   "longitud": -3.61895,
+   "n_anuncios": 11,
+   "precio_mediano": 50.0
+  },
+  {
+   "barrio": "Apostol Santiago",
+   "distrito": "Hortaleza",
+   "latitud": 40.4764,
+   "longitud": -3.6612,
+   "n_anuncios": 29,
+   "precio_mediano": 52.57
+  },
+  {
+   "barrio": "Arapiles",
+   "distrito": "Chamberí",
+   "latitud": 40.43249,
+   "longitud": -3.70912,
+   "n_anuncios": 168,
+   "precio_mediano": 130.95
+  },
+  {
+   "barrio": "Aravaca",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.45842,
+   "longitud": -3.78003,
+   "n_anuncios": 41,
+   "precio_mediano": 116.09
+  },
+  {
+   "barrio": "Arcos",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.42239,
+   "longitud": -3.61618,
+   "n_anuncios": 40,
+   "precio_mediano": 81.69
+  },
+  {
+   "barrio": "Argüelles",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.42545,
+   "longitud": -3.71606,
+   "n_anuncios": 239,
+   "precio_mediano": 170.0
+  },
+  {
+   "barrio": "Atocha",
+   "distrito": "Arganzuela",
+   "latitud": 40.39903,
+   "longitud": -3.67896,
+   "n_anuncios": 47,
+   "precio_mediano": 169.22
+  },
+  {
+   "barrio": "Bellas Vistas",
+   "distrito": "Tetuán",
+   "latitud": 40.45106,
+   "longitud": -3.70564,
+   "n_anuncios": 198,
+   "precio_mediano": 130.33
+  },
+  {
+   "barrio": "Berruguete",
+   "distrito": "Tetuán",
+   "latitud": 40.4597,
+   "longitud": -3.70434,
+   "n_anuncios": 196,
+   "precio_mediano": 118.84
+  },
+  {
+   "barrio": "Buenavista",
+   "distrito": "Carabanchel",
+   "latitud": 40.37049,
+   "longitud": -3.75257,
+   "n_anuncios": 44,
+   "precio_mediano": 99.98
+  },
+  {
+   "barrio": "Butarque",
+   "distrito": "Villaverde",
+   "latitud": 40.34929,
+   "longitud": -3.67945,
+   "n_anuncios": 20,
+   "precio_mediano": 83.6
+  },
+  {
+   "barrio": "Campamento",
+   "distrito": "Latina",
+   "latitud": 40.39619,
+   "longitud": -3.77386,
+   "n_anuncios": 16,
+   "precio_mediano": 51.5
+  },
+  {
+   "barrio": "Canillas",
+   "distrito": "Hortaleza",
+   "latitud": 40.46413,
+   "longitud": -3.64847,
+   "n_anuncios": 125,
+   "precio_mediano": 103.0
+  },
+  {
+   "barrio": "Canillejas",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.43937,
+   "longitud": -3.6106,
+   "n_anuncios": 94,
+   "precio_mediano": 90.0
+  },
+  {
+   "barrio": "Casa de Campo",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.42462,
+   "longitud": -3.72627,
+   "n_anuncios": 77,
+   "precio_mediano": 146.0
+  },
+  {
+   "barrio": "Casco Histórico de Barajas",
+   "distrito": "Barajas",
+   "latitud": 40.47382,
+   "longitud": -3.57827,
+   "n_anuncios": 46,
+   "precio_mediano": 141.0
+  },
+  {
+   "barrio": "Casco Histórico de Vallecas",
+   "distrito": "Villa de Vallecas",
+   "latitud": 40.37582,
+   "longitud": -3.6249,
+   "n_anuncios": 67,
+   "precio_mediano": 101.6
+  },
+  {
+   "barrio": "Casco Histórico de Vicálvaro",
+   "distrito": "Vicálvaro",
+   "latitud": 40.4013,
+   "longitud": -3.60514,
+   "n_anuncios": 41,
+   "precio_mediano": 72.67
+  },
+  {
+   "barrio": "Castellana",
+   "distrito": "Salamanca",
+   "latitud": 40.43389,
+   "longitud": -3.68387,
+   "n_anuncios": 134,
+   "precio_mediano": 179.52
+  },
+  {
+   "barrio": "Castilla",
+   "distrito": "Chamartín",
+   "latitud": 40.47155,
+   "longitud": -3.68557,
+   "n_anuncios": 74,
+   "precio_mediano": 134.13
+  },
+  {
+   "barrio": "Castillejos",
+   "distrito": "Tetuán",
+   "latitud": 40.45912,
+   "longitud": -3.69557,
+   "n_anuncios": 233,
+   "precio_mediano": 128.88
+  },
+  {
+   "barrio": "Chopera",
+   "distrito": "Arganzuela",
+   "latitud": 40.39638,
+   "longitud": -3.69846,
+   "n_anuncios": 108,
+   "precio_mediano": 130.75
+  },
+  {
+   "barrio": "Ciudad Jardín",
+   "distrito": "Chamartín",
+   "latitud": 40.4467,
+   "longitud": -3.67395,
+   "n_anuncios": 89,
+   "precio_mediano": 149.34
+  },
+  {
+   "barrio": "Ciudad Universitaria",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.45681,
+   "longitud": -3.71858,
+   "n_anuncios": 55,
+   "precio_mediano": 83.77
+  },
+  {
+   "barrio": "Colina",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.4578,
+   "longitud": -3.66073,
+   "n_anuncios": 18,
+   "precio_mediano": 145.0
+  },
+  {
+   "barrio": "Comillas",
+   "distrito": "Carabanchel",
+   "latitud": 40.3944,
+   "longitud": -3.71207,
+   "n_anuncios": 115,
+   "precio_mediano": 126.91
+  },
+  {
+   "barrio": "Concepción",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.43675,
+   "longitud": -3.65236,
+   "n_anuncios": 75,
+   "precio_mediano": 119.07
+  },
+  {
+   "barrio": "Corralejos",
+   "distrito": "Barajas",
+   "latitud": 40.46741,
+   "longitud": -3.59173,
+   "n_anuncios": 14,
+   "precio_mediano": 111.12
+  },
+  {
+   "barrio": "Cortes",
+   "distrito": "Centro",
+   "latitud": 40.41444,
+   "longitud": -3.69882,
+   "n_anuncios": 884,
+   "precio_mediano": 200.0
+  },
+  {
+   "barrio": "Costillares",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.4701,
+   "longitud": -3.66529,
+   "n_anuncios": 29,
+   "precio_mediano": 166.0
+  },
+  {
+   "barrio": "Cuatro Caminos",
+   "distrito": "Tetuán",
+   "latitud": 40.45102,
+   "longitud": -3.70035,
+   "n_anuncios": 385,
+   "precio_mediano": 132.0
+  },
+  {
+   "barrio": "Cuatro Vientos",
+   "distrito": "Latina",
+   "latitud": 40.37265,
+   "longitud": -3.77185,
+   "n_anuncios": 6,
+   "precio_mediano": 67.52
+  },
+  {
+   "barrio": "Cármenes",
+   "distrito": "Latina",
+   "latitud": 40.40305,
+   "longitud": -3.73806,
+   "n_anuncios": 38,
+   "precio_mediano": 82.25
+  },
+  {
+   "barrio": "Delicias",
+   "distrito": "Arganzuela",
+   "latitud": 40.39865,
+   "longitud": -3.69447,
+   "n_anuncios": 120,
+   "precio_mediano": 132.65
+  },
+  {
+   "barrio": "El Goloso",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.50716,
+   "longitud": -3.70016,
+   "n_anuncios": 4,
+   "precio_mediano": 101.65
+  },
+  {
+   "barrio": "El Pardo",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.52481,
+   "longitud": -3.77803,
+   "n_anuncios": 2,
+   "precio_mediano": 120.08
+  },
+  {
+   "barrio": "El Plantío",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.47048,
+   "longitud": -3.82281,
+   "n_anuncios": 17,
+   "precio_mediano": 95.0
+  },
+  {
+   "barrio": "El Viso",
+   "distrito": "Chamartín",
+   "latitud": 40.44295,
+   "longitud": -3.68344,
+   "n_anuncios": 78,
+   "precio_mediano": 132.86
+  },
+  {
+   "barrio": "Embajadores",
+   "distrito": "Centro",
+   "latitud": 40.41018,
+   "longitud": -3.70325,
+   "n_anuncios": 1921,
+   "precio_mediano": 155.0
+  },
+  {
+   "barrio": "Entrevías",
+   "distrito": "Puente de Vallecas",
+   "latitud": 40.38092,
+   "longitud": -3.67096,
+   "n_anuncios": 53,
+   "precio_mediano": 76.0
+  },
+  {
+   "barrio": "Estrella",
+   "distrito": "Retiro",
+   "latitud": 40.41222,
+   "longitud": -3.66822,
+   "n_anuncios": 37,
+   "precio_mediano": 146.5
+  },
+  {
+   "barrio": "Fontarrón",
+   "distrito": "Moratalaz",
+   "latitud": 40.4014,
+   "longitud": -3.64334,
+   "n_anuncios": 34,
+   "precio_mediano": 58.5
+  },
+  {
+   "barrio": "Fuente del Berro",
+   "distrito": "Salamanca",
+   "latitud": 40.42633,
+   "longitud": -3.66561,
+   "n_anuncios": 127,
+   "precio_mediano": 177.2
+  },
+  {
+   "barrio": "Fuentelareina",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.47721,
+   "longitud": -3.74095,
+   "n_anuncios": 3,
+   "precio_mediano": 96.0
+  },
+  {
+   "barrio": "Gaztambide",
+   "distrito": "Chamberí",
+   "latitud": 40.4354,
+   "longitud": -3.71459,
+   "n_anuncios": 191,
+   "precio_mediano": 121.5
+  },
+  {
+   "barrio": "Goya",
+   "distrito": "Salamanca",
+   "latitud": 40.42569,
+   "longitud": -3.67558,
+   "n_anuncios": 285,
+   "precio_mediano": 202.01
+  },
+  {
+   "barrio": "Guindalera",
+   "distrito": "Salamanca",
+   "latitud": 40.43544,
+   "longitud": -3.66923,
+   "n_anuncios": 330,
+   "precio_mediano": 161.99
+  },
+  {
+   "barrio": "Hellín",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.4305,
+   "longitud": -3.61764,
+   "n_anuncios": 9,
+   "precio_mediano": 98.0
+  },
+  {
+   "barrio": "Hispanoamérica",
+   "distrito": "Chamartín",
+   "latitud": 40.45569,
+   "longitud": -3.67997,
+   "n_anuncios": 133,
+   "precio_mediano": 173.33
+  },
+  {
+   "barrio": "Horcajo",
+   "distrito": "Moratalaz",
+   "latitud": 40.40428,
+   "longitud": -3.62578,
+   "n_anuncios": 3,
+   "precio_mediano": 53.0
+  },
+  {
+   "barrio": "Ibiza",
+   "distrito": "Retiro",
+   "latitud": 40.41934,
+   "longitud": -3.67617,
+   "n_anuncios": 186,
+   "precio_mediano": 151.17
+  },
+  {
+   "barrio": "Imperial",
+   "distrito": "Arganzuela",
+   "latitud": 40.41024,
+   "longitud": -3.71866,
+   "n_anuncios": 140,
+   "precio_mediano": 134.98
+  },
+  {
+   "barrio": "Jerónimos",
+   "distrito": "Retiro",
+   "latitud": 40.41114,
+   "longitud": -3.68699,
+   "n_anuncios": 66,
+   "precio_mediano": 222.47
+  },
+  {
+   "barrio": "Justicia",
+   "distrito": "Centro",
+   "latitud": 40.42265,
+   "longitud": -3.69888,
+   "n_anuncios": 936,
+   "precio_mediano": 185.4
+  },
+  {
+   "barrio": "La Paz",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.47865,
+   "longitud": -3.69659,
+   "n_anuncios": 20,
+   "precio_mediano": 115.94
+  },
+  {
+   "barrio": "Legazpi",
+   "distrito": "Arganzuela",
+   "latitud": 40.38789,
+   "longitud": -3.69143,
+   "n_anuncios": 41,
+   "precio_mediano": 163.11
+  },
+  {
+   "barrio": "Lista",
+   "distrito": "Salamanca",
+   "latitud": 40.43179,
+   "longitud": -3.67494,
+   "n_anuncios": 169,
+   "precio_mediano": 173.39
+  },
+  {
+   "barrio": "Los Angeles",
+   "distrito": "Villaverde",
+   "latitud": 40.35643,
+   "longitud": -3.69869,
+   "n_anuncios": 38,
+   "precio_mediano": 76.75
+  },
+  {
+   "barrio": "Los Rosales",
+   "distrito": "Villaverde",
+   "latitud": 40.35237,
+   "longitud": -3.68695,
+   "n_anuncios": 35,
+   "precio_mediano": 99.0
+  },
+  {
+   "barrio": "Lucero",
+   "distrito": "Latina",
+   "latitud": 40.40528,
+   "longitud": -3.74733,
+   "n_anuncios": 55,
+   "precio_mediano": 98.49
+  },
+  {
+   "barrio": "Marroquina",
+   "distrito": "Moratalaz",
+   "latitud": 40.4103,
+   "longitud": -3.64957,
+   "n_anuncios": 17,
+   "precio_mediano": 107.37
+  },
+  {
+   "barrio": "Media Legua",
+   "distrito": "Moratalaz",
+   "latitud": 40.40887,
+   "longitud": -3.65696,
+   "n_anuncios": 16,
+   "precio_mediano": 59.5
+  },
+  {
+   "barrio": "Mirasierra",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.49325,
+   "longitud": -3.72065,
+   "n_anuncios": 13,
+   "precio_mediano": 93.86
+  },
+  {
+   "barrio": "Moscardó",
+   "distrito": "Usera",
+   "latitud": 40.38754,
+   "longitud": -3.70484,
+   "n_anuncios": 106,
+   "precio_mediano": 116.16
+  },
+  {
+   "barrio": "Niño Jesús",
+   "distrito": "Retiro",
+   "latitud": 40.4144,
+   "longitud": -3.67503,
+   "n_anuncios": 47,
+   "precio_mediano": 149.8
+  },
+  {
+   "barrio": "Nueva España",
+   "distrito": "Chamartín",
+   "latitud": 40.4627,
+   "longitud": -3.68692,
+   "n_anuncios": 122,
+   "precio_mediano": 166.75
+  },
+  {
+   "barrio": "Numancia",
+   "distrito": "Puente de Vallecas",
+   "latitud": 40.39855,
+   "longitud": -3.6624,
+   "n_anuncios": 185,
+   "precio_mediano": 119.87
+  },
+  {
+   "barrio": "Opañel",
+   "distrito": "Carabanchel",
+   "latitud": 40.39147,
+   "longitud": -3.7217,
+   "n_anuncios": 123,
+   "precio_mediano": 128.33
+  },
+  {
+   "barrio": "Orcasitas",
+   "distrito": "Usera",
+   "latitud": 40.36925,
+   "longitud": -3.71512,
+   "n_anuncios": 15,
+   "precio_mediano": 78.0
+  },
+  {
+   "barrio": "Orcasur",
+   "distrito": "Usera",
+   "latitud": 40.38068,
+   "longitud": -3.69387,
+   "n_anuncios": 58,
+   "precio_mediano": 136.97
+  },
+  {
+   "barrio": "Pacífico",
+   "distrito": "Retiro",
+   "latitud": 40.40483,
+   "longitud": -3.67695,
+   "n_anuncios": 215,
+   "precio_mediano": 126.0
+  },
+  {
+   "barrio": "Palacio",
+   "distrito": "Centro",
+   "latitud": 40.41568,
+   "longitud": -3.71038,
+   "n_anuncios": 1396,
+   "precio_mediano": 183.9
+  },
+  {
+   "barrio": "Palomas",
+   "distrito": "Hortaleza",
+   "latitud": 40.45282,
+   "longitud": -3.61197,
+   "n_anuncios": 9,
+   "precio_mediano": 106.3
+  },
+  {
+   "barrio": "Palomeras Bajas",
+   "distrito": "Puente de Vallecas",
+   "latitud": 40.38979,
+   "longitud": -3.65777,
+   "n_anuncios": 37,
+   "precio_mediano": 87.79
+  },
+  {
+   "barrio": "Palomeras Sureste",
+   "distrito": "Puente de Vallecas",
+   "latitud": 40.38799,
+   "longitud": -3.63967,
+   "n_anuncios": 39,
+   "precio_mediano": 70.5
+  },
+  {
+   "barrio": "Palos de Moguer",
+   "distrito": "Arganzuela",
+   "latitud": 40.40429,
+   "longitud": -3.69399,
+   "n_anuncios": 306,
+   "precio_mediano": 156.38
+  },
+  {
+   "barrio": "Pavones",
+   "distrito": "Moratalaz",
+   "latitud": 40.39683,
+   "longitud": -3.63499,
+   "n_anuncios": 5,
+   "precio_mediano": 35.49
+  },
+  {
+   "barrio": "Peñagrande",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.47938,
+   "longitud": -3.72148,
+   "n_anuncios": 52,
+   "precio_mediano": 90.61
+  },
+  {
+   "barrio": "Pilar",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.47595,
+   "longitud": -3.71222,
+   "n_anuncios": 53,
+   "precio_mediano": 120.0
+  },
+  {
+   "barrio": "Pinar del Rey",
+   "distrito": "Hortaleza",
+   "latitud": 40.47275,
+   "longitud": -3.64346,
+   "n_anuncios": 133,
+   "precio_mediano": 112.0
+  },
+  {
+   "barrio": "Piovera",
+   "distrito": "Hortaleza",
+   "latitud": 40.45698,
+   "longitud": -3.63775,
+   "n_anuncios": 23,
+   "precio_mediano": 138.7
+  },
+  {
+   "barrio": "Portazgo",
+   "distrito": "Puente de Vallecas",
+   "latitud": 40.38976,
+   "longitud": -3.64931,
+   "n_anuncios": 33,
+   "precio_mediano": 57.71
+  },
+  {
+   "barrio": "Pradolongo",
+   "distrito": "Usera",
+   "latitud": 40.38217,
+   "longitud": -3.70749,
+   "n_anuncios": 50,
+   "precio_mediano": 97.75
+  },
+  {
+   "barrio": "Prosperidad",
+   "distrito": "Chamartín",
+   "latitud": 40.44227,
+   "longitud": -3.67348,
+   "n_anuncios": 203,
+   "precio_mediano": 140.0
+  },
+  {
+   "barrio": "Pueblo Nuevo",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.42911,
+   "longitud": -3.64093,
+   "n_anuncios": 188,
+   "precio_mediano": 117.0
+  },
+  {
+   "barrio": "Puerta Bonita",
+   "distrito": "Carabanchel",
+   "latitud": 40.37977,
+   "longitud": -3.73861,
+   "n_anuncios": 63,
+   "precio_mediano": 95.0
+  },
+  {
+   "barrio": "Puerta del Angel",
+   "distrito": "Latina",
+   "latitud": 40.40993,
+   "longitud": -3.73184,
+   "n_anuncios": 178,
+   "precio_mediano": 107.25
+  },
+  {
+   "barrio": "Quintana",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.43464,
+   "longitud": -3.64773,
+   "n_anuncios": 83,
+   "precio_mediano": 136.5
+  },
+  {
+   "barrio": "Recoletos",
+   "distrito": "Salamanca",
+   "latitud": 40.42399,
+   "longitud": -3.68523,
+   "n_anuncios": 258,
+   "precio_mediano": 237.0
+  },
+  {
+   "barrio": "Rejas",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.44372,
+   "longitud": -3.58257,
+   "n_anuncios": 139,
+   "precio_mediano": 119.0
+  },
+  {
+   "barrio": "Rios Rosas",
+   "distrito": "Chamberí",
+   "latitud": 40.44217,
+   "longitud": -3.69863,
+   "n_anuncios": 183,
+   "precio_mediano": 165.94
+  },
+  {
+   "barrio": "Rosas",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.42804,
+   "longitud": -3.60905,
+   "n_anuncios": 32,
+   "precio_mediano": 97.5
+  },
+  {
+   "barrio": "Salvador",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.44296,
+   "longitud": -3.63276,
+   "n_anuncios": 24,
+   "precio_mediano": 99.0
+  },
+  {
+   "barrio": "San Andrés",
+   "distrito": "Villaverde",
+   "latitud": 40.34342,
+   "longitud": -3.70853,
+   "n_anuncios": 89,
+   "precio_mediano": 105.8
+  },
+  {
+   "barrio": "San Cristobal",
+   "distrito": "Villaverde",
+   "latitud": 40.34229,
+   "longitud": -3.68834,
+   "n_anuncios": 14,
+   "precio_mediano": 101.66
+  },
+  {
+   "barrio": "San Diego",
+   "distrito": "Puente de Vallecas",
+   "latitud": 40.39386,
+   "longitud": -3.66766,
+   "n_anuncios": 214,
+   "precio_mediano": 117.76
+  },
+  {
+   "barrio": "San Fermín",
+   "distrito": "Usera",
+   "latitud": 40.37078,
+   "longitud": -3.6897,
+   "n_anuncios": 38,
+   "precio_mediano": 71.0
+  },
+  {
+   "barrio": "San Isidro",
+   "distrito": "Carabanchel",
+   "latitud": 40.39588,
+   "longitud": -3.72798,
+   "n_anuncios": 151,
+   "precio_mediano": 109.0
+  },
+  {
+   "barrio": "San Juan Bautista",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.45131,
+   "longitud": -3.65653,
+   "n_anuncios": 19,
+   "precio_mediano": 138.7
+  },
+  {
+   "barrio": "San Pascual",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.44266,
+   "longitud": -3.65246,
+   "n_anuncios": 36,
+   "precio_mediano": 110.0
+  },
+  {
+   "barrio": "Santa Eugenia",
+   "distrito": "Villa de Vallecas",
+   "latitud": 40.38145,
+   "longitud": -3.61128,
+   "n_anuncios": 10,
+   "precio_mediano": 144.66
+  },
+  {
+   "barrio": "Simancas",
+   "distrito": "San Blas - Canillejas",
+   "latitud": 40.43549,
+   "longitud": -3.62744,
+   "n_anuncios": 74,
+   "precio_mediano": 126.4
+  },
+  {
+   "barrio": "Sol",
+   "distrito": "Centro",
+   "latitud": 40.41708,
+   "longitud": -3.70446,
+   "n_anuncios": 1090,
+   "precio_mediano": 202.12
+  },
+  {
+   "barrio": "Timón",
+   "distrito": "Barajas",
+   "latitud": 40.47171,
+   "longitud": -3.58724,
+   "n_anuncios": 47,
+   "precio_mediano": 124.0
+  },
+  {
+   "barrio": "Trafalgar",
+   "distrito": "Chamberí",
+   "latitud": 40.43172,
+   "longitud": -3.70166,
+   "n_anuncios": 357,
+   "precio_mediano": 170.2
+  },
+  {
+   "barrio": "Universidad",
+   "distrito": "Centro",
+   "latitud": 40.42389,
+   "longitud": -3.7049,
+   "n_anuncios": 1538,
+   "precio_mediano": 170.67
+  },
+  {
+   "barrio": "Valdeacederas",
+   "distrito": "Tetuán",
+   "latitud": 40.46603,
+   "longitud": -3.7015,
+   "n_anuncios": 197,
+   "precio_mediano": 120.4
+  },
+  {
+   "barrio": "Valdefuentes",
+   "distrito": "Hortaleza",
+   "latitud": 40.48683,
+   "longitud": -3.65424,
+   "n_anuncios": 136,
+   "precio_mediano": 132.0
+  },
+  {
+   "barrio": "Valdemarín",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.46596,
+   "longitud": -3.7909,
+   "n_anuncios": 5,
+   "precio_mediano": 150.0
+  },
+  {
+   "barrio": "Valdezarza",
+   "distrito": "Moncloa - Aravaca",
+   "latitud": 40.46422,
+   "longitud": -3.71476,
+   "n_anuncios": 64,
+   "precio_mediano": 109.2
+  },
+  {
+   "barrio": "Vallehermoso",
+   "distrito": "Chamberí",
+   "latitud": 40.44154,
+   "longitud": -3.70882,
+   "n_anuncios": 82,
+   "precio_mediano": 144.85
+  },
+  {
+   "barrio": "Valverde",
+   "distrito": "Fuencarral - El Pardo",
+   "latitud": 40.49439,
+   "longitud": -3.68824,
+   "n_anuncios": 88,
+   "precio_mediano": 105.0
+  },
+  {
+   "barrio": "Ventas",
+   "distrito": "Ciudad Lineal",
+   "latitud": 40.42795,
+   "longitud": -3.65358,
+   "n_anuncios": 179,
+   "precio_mediano": 122.29
+  },
+  {
+   "barrio": "Vinateros",
+   "distrito": "Moratalaz",
+   "latitud": 40.40541,
+   "longitud": -3.6435,
+   "n_anuncios": 27,
+   "precio_mediano": 36.0
+  },
+  {
+   "barrio": "Vista Alegre",
+   "distrito": "Carabanchel",
+   "latitud": 40.38748,
+   "longitud": -3.74049,
+   "n_anuncios": 79,
+   "precio_mediano": 96.48
+  },
+  {
+   "barrio": "Zofío",
+   "distrito": "Usera",
+   "latitud": 40.38115,
+   "longitud": -3.71412,
+   "n_anuncios": 37,
+   "precio_mediano": 92.0
+  }
+ ],
+ "distritos": [
+  {
+   "distrito": "Arganzuela",
+   "n_anuncios": 913,
+   "precio_mediano": 146.01
+  },
+  {
+   "distrito": "Barajas",
+   "n_anuncios": 144,
+   "precio_mediano": 122.0
+  },
+  {
+   "distrito": "Carabanchel",
+   "n_anuncios": 612,
+   "precio_mediano": 107.5
+  },
+  {
+   "distrito": "Centro",
+   "n_anuncios": 7765,
+   "precio_mediano": 178.91
+  },
+  {
+   "distrito": "Chamartín",
+   "n_anuncios": 699,
+   "precio_mediano": 150.7
+  },
+  {
+   "distrito": "Chamberí",
+   "n_anuncios": 1154,
+   "precio_mediano": 155.04
+  },
+  {
+   "distrito": "Ciudad Lineal",
+   "n_anuncios": 627,
+   "precio_mediano": 125.67
+  },
+  {
+   "distrito": "Fuencarral - El Pardo",
+   "n_anuncios": 235,
+   "precio_mediano": 106.0
+  },
+  {
+   "distrito": "Hortaleza",
+   "n_anuncios": 455,
+   "precio_mediano": 117.27
+  },
+  {
+   "distrito": "Latina",
+   "n_anuncios": 381,
+   "precio_mediano": 87.0
+  },
+  {
+   "distrito": "Moncloa - Aravaca",
+   "n_anuncios": 498,
+   "precio_mediano": 132.74
+  },
+  {
+   "distrito": "Moratalaz",
+   "n_anuncios": 102,
+   "precio_mediano": 55.5
+  },
+  {
+   "distrito": "Puente de Vallecas",
+   "n_anuncios": 561,
+   "precio_mediano": 107.0
+  },
+  {
+   "distrito": "Retiro",
+   "n_anuncios": 652,
+   "precio_mediano": 144.8
+  },
+  {
+   "distrito": "Salamanca",
+   "n_anuncios": 1303,
+   "precio_mediano": 186.33
+  },
+  {
+   "distrito": "San Blas - Canillejas",
+   "n_anuncios": 423,
+   "precio_mediano": 108.33
+  },
+  {
+   "distrito": "Tetuán",
+   "n_anuncios": 1377,
+   "precio_mediano": 126.5
+  },
+  {
+   "distrito": "Usera",
+   "n_anuncios": 396,
+   "precio_mediano": 106.25
+  },
+  {
+   "distrito": "Vicálvaro",
+   "n_anuncios": 50,
+   "precio_mediano": 70.84
+  },
+  {
+   "distrito": "Villa de Vallecas",
+   "n_anuncios": 77,
+   "precio_mediano": 103.5
+  },
+  {
+   "distrito": "Villaverde",
+   "n_anuncios": 196,
+   "precio_mediano": 95.38
+  }
+ ],
+ "tipos_inmueble": [
+  {
+   "property_type": "Entire rental unit",
+   "room_type": "Entire home/apt",
+   "n_anuncios": 12159
+  },
+  {
+   "property_type": "Private room in rental unit",
+   "room_type": "Private room",
+   "n_anuncios": 3215
+  },
+  {
+   "property_type": "Room in hotel",
+   "room_type": "Private room",
+   "n_anuncios": 530
+  },
+  {
+   "property_type": "Private room in home",
+   "room_type": "Private room",
+   "n_anuncios": 433
+  },
+  {
+   "property_type": "Entire condo",
+   "room_type": "Entire home/apt",
+   "n_anuncios": 364
+  },
+  {
+   "property_type": "Entire loft",
+   "room_type": "Entire home/apt",
+   "n_anuncios": 301
+  },
+  {
+   "property_type": "Private room in hostel",
+   "room_type": "Private room",
+   "n_anuncios": 296
+  },
+  {
+   "property_type": "Entire serviced apartment",
+   "room_type": "Entire home/apt",
+   "n_anuncios": 237
+  },
+  {
+   "property_type": "Entire home",
+   "room_type": "Entire home/apt",
+   "n_anuncios": 210
+  },
+  {
+   "property_type": "Private room in condo",
+   "room_type": "Private room",
+   "n_anuncios": 159
+  },
+  {
+   "property_type": "Private room in guesthouse",
+   "room_type": "Private room",
+   "n_anuncios": 94
+  },
+  {
+   "property_type": "Private room in bed and breakfast",
+   "room_type": "Private room",
+   "n_anuncios": 77
+  },
+  {
+   "property_type": "Shared room in bed and breakfast",
+   "room_type": "Shared room",
+   "n_anuncios": 68
+  },
+  {
+   "property_type": "Room in aparthotel",
+   "room_type": "Entire home/apt",
+   "n_anuncios": 66
+  },
+  {
+   "property_type": "Private room in casa particular",
+   "room_type": "Private room",
+   "n_anuncios": 51
+  }
+ ],
+ "servicios": [
+  {
+   "nombre": "Wifi",
+   "frecuencia": 0.935
+  },
+  {
+   "nombre": "Kitchen",
+   "frecuencia": 0.878
+  },
+  {
+   "nombre": "Hot water",
+   "frecuencia": 0.826
+  },
+  {
+   "nombre": "Hair dryer",
+   "frecuencia": 0.752
+  },
+  {
+   "nombre": "Bed linens",
+   "frecuencia": 0.733
+  },
+  {
+   "nombre": "TV",
+   "frecuencia": 0.732
+  },
+  {
+   "nombre": "Dishes and silverware",
+   "frecuencia": 0.716
+  },
+  {
+   "nombre": "Hangers",
+   "frecuencia": 0.713
+  },
+  {
+   "nombre": "Iron",
+   "frecuencia": 0.703
+  },
+  {
+   "nombre": "Microwave",
+   "frecuencia": 0.682
+  },
+  {
+   "nombre": "Refrigerator",
+   "frecuencia": 0.679
+  },
+  {
+   "nombre": "Washer",
+   "frecuencia": 0.642
+  },
+  {
+   "nombre": "Essentials",
+   "frecuencia": 0.642
+  },
+  {
+   "nombre": "Heating",
+   "frecuencia": 0.639
+  },
+  {
+   "nombre": "Cooking basics",
+   "frecuencia": 0.63
+  },
+  {
+   "nombre": "Air conditioning",
+   "frecuencia": 0.625
+  },
+  {
+   "nombre": "Shampoo",
+   "frecuencia": 0.518
+  },
+  {
+   "nombre": "Coffee maker",
+   "frecuencia": 0.501
+  },
+  {
+   "nombre": "Dedicated workspace",
+   "frecuencia": 0.495
+  },
+  {
+   "nombre": "Freezer",
+   "frecuencia": 0.481
+  },
+  {
+   "nombre": "Toaster",
+   "frecuencia": 0.467
+  },
+  {
+   "nombre": "Hot water kettle",
+   "frecuencia": 0.453
+  },
+  {
+   "nombre": "Elevator",
+   "frecuencia": 0.448
+  },
+  {
+   "nombre": "Room-darkening shades",
+   "frecuencia": 0.418
+  },
+  {
+   "nombre": "Body soap",
+   "frecuencia": 0.415
+  },
+  {
+   "nombre": "Dishwasher",
+   "frecuencia": 0.396
+  },
+  {
+   "nombre": "Oven",
+   "frecuencia": 0.394
+  },
+  {
+   "nombre": "Long term stays allowed",
+   "frecuencia": 0.388
+  },
+  {
+   "nombre": "Drying rack for clothing",
+   "frecuencia": 0.369
+  },
+  {
+   "nombre": "Wine glasses",
+   "frecuencia": 0.365
+  }
+ ]
+}

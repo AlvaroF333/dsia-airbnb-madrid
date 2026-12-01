@@ -5,6 +5,7 @@ from airbnb_price.features.build import (
     FEATURES,
     SOL_LAT,
     SOL_LON,
+    amenities_count,
     build_features,
     count_amenities,
     haversine_km,
@@ -107,3 +108,20 @@ def test_host_years_combines_years_and_months():
 def test_leaky_columns_are_not_features():
     leaky_or_empty = {"estimated_revenue_l365d", "price", "price_quote_total_price", "host_since"}
     assert not leaky_or_empty & set(FEATURES)
+
+
+def test_amenities_count_uses_the_given_number_only_without_list():
+    frame = pd.DataFrame(
+        {
+            "amenities": ['["Wifi", "Kitchen"]', None, None],
+            "n_amenities": [30, 12, None],
+        }
+    )
+
+    assert amenities_count(frame).tolist() == [2.0, 12.0, 0.0]
+
+
+def test_amenities_count_without_n_amenities_column_counts_the_list():
+    frame = pd.DataFrame({"amenities": ['["Wifi"]', "no es json"]})
+
+    assert amenities_count(frame).tolist() == [1.0, 0.0]
