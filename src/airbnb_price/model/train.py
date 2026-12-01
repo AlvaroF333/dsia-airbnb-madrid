@@ -54,6 +54,8 @@ logger = logging.getLogger("airbnb_price.train")
 
 MODEL_FILENAME = "model.joblib"
 META_FILENAME = "model_meta.json"
+# Copia de las métricas junto al modelo: la API las sirve siempre coherentes con model.joblib
+METRICS_FILENAME = "model_metrics.json"
 HPARAMS_FILENAME = "hparams.json"
 MIN_ROWS = 50
 TEST_SIZE = 0.2
@@ -394,6 +396,7 @@ def run_train(input_path: Path, model_dir: Path, metrics_path: Path, seed: int =
     }
     _write_json(model_dir / META_FILENAME, meta)
     _write_json(metrics_path, result.metrics)
+    _write_json(model_dir / METRICS_FILENAME, result.metrics)
 
     for name in ("modelo", "baseline_ridge", "baseline_mediana"):
         logger.info("%s %s", name, result.metrics[name])

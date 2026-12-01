@@ -1,0 +1,324 @@
+{
+  "modelo": {
+    "mae": 47.25,
+    "rmse": 86.29,
+    "r2": 0.6224,
+    "medae": 25.65
+  },
+  "baseline_mediana": {
+    "mae": 92.57,
+    "rmse": 144.1,
+    "r2": -0.0531,
+    "medae": 63.85
+  },
+  "baseline_ridge": {
+    "mae": 59.96,
+    "rmse": 107.4,
+    "r2": 0.415,
+    "medae": 32.32
+  },
+  "cv_mae_media": 46.84,
+  "cv_mae_desviacion": 1.34,
+  "n_train": 14896,
+  "n_test": 3724,
+  "hiperparametros": {
+    "learning_rate": 0.03,
+    "max_iter": 600,
+    "max_leaf_nodes": 127,
+    "min_samples_leaf": 5,
+    "l2_regularization": 1.0
+  },
+  "analisis_error": {
+    "por_tramo_precio": [
+      {
+        "tramo": "0–100 €",
+        "n": 1052,
+        "mae": 16.54,
+        "sesgo": 10.5
+      },
+      {
+        "tramo": "100–200 €",
+        "n": 1520,
+        "mae": 31.72,
+        "sesgo": 12.6
+      },
+      {
+        "tramo": "200–400 €",
+        "n": 891,
+        "mae": 62.0,
+        "sesgo": -33.04
+      },
+      {
+        "tramo": "> 400 €",
+        "n": 261,
+        "mae": 211.09,
+        "sesgo": -203.56
+      }
+    ],
+    "por_distrito": [
+      {
+        "distrito": "Salamanca",
+        "n": 264,
+        "mae": 66.19,
+        "sesgo": -25.44
+      },
+      {
+        "distrito": "Villa de Vallecas",
+        "n": 17,
+        "mae": 59.29,
+        "sesgo": -27.97
+      },
+      {
+        "distrito": "Centro",
+        "n": 1510,
+        "mae": 55.67,
+        "sesgo": -17.29
+      },
+      {
+        "distrito": "Moncloa - Aravaca",
+        "n": 98,
+        "mae": 48.77,
+        "sesgo": -10.05
+      },
+      {
+        "distrito": "Chamartín",
+        "n": 139,
+        "mae": 47.5,
+        "sesgo": -17.01
+      },
+      {
+        "distrito": "Hortaleza",
+        "n": 95,
+        "mae": 44.64,
+        "sesgo": -17.75
+      },
+      {
+        "distrito": "Chamberí",
+        "n": 250,
+        "mae": 43.51,
+        "sesgo": -10.08
+      },
+      {
+        "distrito": "Barajas",
+        "n": 26,
+        "mae": 42.81,
+        "sesgo": -17.69
+      },
+      {
+        "distrito": "Arganzuela",
+        "n": 183,
+        "mae": 40.33,
+        "sesgo": -7.6
+      },
+      {
+        "distrito": "Tetuán",
+        "n": 301,
+        "mae": 39.76,
+        "sesgo": -9.87
+      },
+      {
+        "distrito": "Ciudad Lineal",
+        "n": 139,
+        "mae": 37.72,
+        "sesgo": -13.67
+      },
+      {
+        "distrito": "Fuencarral - El Pardo",
+        "n": 56,
+        "mae": 36.69,
+        "sesgo": -5.48
+      },
+      {
+        "distrito": "Retiro",
+        "n": 129,
+        "mae": 34.74,
+        "sesgo": 2.12
+      },
+      {
+        "distrito": "Puente de Vallecas",
+        "n": 102,
+        "mae": 32.35,
+        "sesgo": -14.01
+      },
+      {
+        "distrito": "Carabanchel",
+        "n": 114,
+        "mae": 30.74,
+        "sesgo": -9.76
+      },
+      {
+        "distrito": "Usera",
+        "n": 72,
+        "mae": 29.96,
+        "sesgo": -9.16
+      },
+      {
+        "distrito": "Latina",
+        "n": 85,
+        "mae": 29.42,
+        "sesgo": -11.71
+      },
+      {
+        "distrito": "Villaverde",
+        "n": 40,
+        "mae": 26.28,
+        "sesgo": -3.77
+      },
+      {
+        "distrito": "San Blas - Canillejas",
+        "n": 72,
+        "mae": 24.94,
+        "sesgo": -5.17
+      },
+      {
+        "distrito": "Vicálvaro",
+        "n": 9,
+        "mae": 18.3,
+        "sesgo": -10.64
+      },
+      {
+        "distrito": "Moratalaz",
+        "n": 23,
+        "mae": 8.61,
+        "sesgo": 2.39
+      }
+    ]
+  },
+  "importancia_variables": [
+    {
+      "variable": "property_type",
+      "aumento_mae": 17.32,
+      "desviacion": 0.49
+    },
+    {
+      "variable": "minimum_nights",
+      "aumento_mae": 14.69,
+      "desviacion": 0.79
+    },
+    {
+      "variable": "neighbourhood_cleansed",
+      "aumento_mae": 12.73,
+      "desviacion": 0.11
+    },
+    {
+      "variable": "accommodates",
+      "aumento_mae": 11.27,
+      "desviacion": 0.31
+    },
+    {
+      "variable": "bathrooms",
+      "aumento_mae": 5.13,
+      "desviacion": 0.28
+    },
+    {
+      "variable": "bedrooms",
+      "aumento_mae": 4.89,
+      "desviacion": 0.23
+    },
+    {
+      "variable": "availability_30",
+      "aumento_mae": 4.73,
+      "desviacion": 0.22
+    },
+    {
+      "variable": "host_listings_count",
+      "aumento_mae": 2.01,
+      "desviacion": 0.07
+    },
+    {
+      "variable": "n_amenities",
+      "aumento_mae": 1.82,
+      "desviacion": 0.16
+    },
+    {
+      "variable": "review_scores_cleanliness",
+      "aumento_mae": 1.73,
+      "desviacion": 0.07
+    },
+    {
+      "variable": "dist_sol_km",
+      "aumento_mae": 1.72,
+      "desviacion": 0.12
+    },
+    {
+      "variable": "availability_365",
+      "aumento_mae": 1.52,
+      "desviacion": 0.11
+    },
+    {
+      "variable": "number_of_reviews_ltm",
+      "aumento_mae": 1.5,
+      "desviacion": 0.17
+    },
+    {
+      "variable": "host_years",
+      "aumento_mae": 1.08,
+      "desviacion": 0.14
+    },
+    {
+      "variable": "review_scores_rating",
+      "aumento_mae": 0.84,
+      "desviacion": 0.14
+    },
+    {
+      "variable": "reviews_per_month",
+      "aumento_mae": 0.84,
+      "desviacion": 0.09
+    },
+    {
+      "variable": "longitude",
+      "aumento_mae": 0.83,
+      "desviacion": 0.1
+    },
+    {
+      "variable": "calculated_host_listings_count",
+      "aumento_mae": 0.72,
+      "desviacion": 0.07
+    },
+    {
+      "variable": "neighbourhood_group_cleansed",
+      "aumento_mae": 0.66,
+      "desviacion": 0.04
+    },
+    {
+      "variable": "beds",
+      "aumento_mae": 0.65,
+      "desviacion": 0.09
+    },
+    {
+      "variable": "latitude",
+      "aumento_mae": 0.53,
+      "desviacion": 0.04
+    },
+    {
+      "variable": "maximum_nights",
+      "aumento_mae": 0.48,
+      "desviacion": 0.05
+    },
+    {
+      "variable": "room_type",
+      "aumento_mae": 0.48,
+      "desviacion": 0.07
+    },
+    {
+      "variable": "number_of_reviews",
+      "aumento_mae": 0.38,
+      "desviacion": 0.05
+    },
+    {
+      "variable": "review_scores_location",
+      "aumento_mae": 0.19,
+      "desviacion": 0.07
+    },
+    {
+      "variable": "is_superhost",
+      "aumento_mae": 0.12,
+      "desviacion": 0.03
+    },
+    {
+      "variable": "review_scores_value",
+      "aumento_mae": 0.09,
+      "desviacion": 0.08
+    }
+  ]
+}

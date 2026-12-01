@@ -109,6 +109,23 @@ def host_years(years: pd.Series, months: pd.Series) -> pd.Series:
     return whole + extra / MONTHS_PER_YEAR
 
 
+def amenities_count(frame: pd.DataFrame) -> pd.Series:
+    """Número de servicios de cada alojamiento.
+
+    Sale de la lista JSON ``amenities``. Una predicción puntual (API o formulario web)
+    puede traer en su lugar el número ya contado en ``n_amenities``: se usa solo en las
+    filas sin lista. Inside Airbnb no publica ``n_amenities``, así que el entrenamiento
+    no cambia.
+    """
+    amenities = _column(frame, "amenities")
+    counted = amenities.map(count_amenities).astype(float)
+    if "n_amenities" not in frame.columns:
+        return counted
+    given = pd.to_numeric(frame["n_amenities"], errors="coerce")
+    use_given = amenities.isna() & given.notna()
+    return counted.mask(use_given, given)
+
+
 def _column(frame: pd.DataFrame, name: str) -> pd.Series:
     """La columna ``name`` o, si no está (p. ej. en una predicción puntual), una serie nula."""
     if name in frame.columns:
@@ -125,7 +142,7 @@ def build_features(frame: pd.DataFrame) -> pd.DataFrame:
     for column in RAW_NUMERIC:
         out[column] = pd.to_numeric(_column(frame, column), errors="coerce")
     out["bathrooms"] = parse_bathrooms(_column(frame, "bathrooms_text"))
-    out["n_amenities"] = _column(frame, "amenities").map(count_amenities)
+    out["n_amenities"] = amenities_count(frame)
     out["is_superhost"] = parse_flag(_column(frame, "host_is_superhost"))
     out["host_years"] = host_years(
         _column(frame, "hosts_time_as_host_years"), _column(frame, "hosts_time_as_host_months")

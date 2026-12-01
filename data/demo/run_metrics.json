@@ -1,0 +1,25 @@
+{
+  "generado_en": "2026-12-01T19:01:23+00:00",
+  "input": "data/sample/listings_sample.csv",
+  "reviews": "data/sample/reviews_sample.csv",
+  "filas_entrada": 2000,
+  "filas_predichas": 1623,
+  "top_n": 20,
+  "filas_enriquecidas": 20,
+  "modelo_version": "0.3.0",
+  "desviacion_abs_media": 28.22,
+  "ai_provider": "ollama",
+  "ai_sentiment_model": "qwen2.5:1.5b",
+  "ai_chat_model": "qwen2.5:1.5b",
+  "ai_llamadas": 35,
+  "ai_errores": 0,
+  "ai_errores_por_tipo": {},
+  "ai_desactivada": false,
+  "duracion": {
+    "ingesta_s": 0.1,
+    "prediccion_s": 0.207,
+    "ia_s": 285.594,
+    "escritura_s": 0.04,
+    "total_s": 285.941
+  }
+}

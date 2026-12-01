@@ -1,0 +1,46 @@
+# Pila completa en local con el LLM real: API + web + Ollama (qwen2.5:1.5b).
+#
+#   docker compose up -d --build      # la primera vez descarga el modelo (~1 GB)
+#   abrir http://localhost:8000
+#   docker compose down
+#
+# El despliegue público usa solo el servicio "app" con AI_PROVIDER=mock (ver README).
+services:
+  app:
+    build: .
+    ports:
+      - "8000:7860"
+    environment:
+      AI_PROVIDER: ollama
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:1.5b
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.12.6
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Descarga el modelo una vez y termina (si ya está en el volumen, no descarga nada)
+  ollama-pull:
+    image: ollama/ollama:0.12.6
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "qwen2.5:1.5b"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  ollama:
+    name: dsia-ollama   # el mismo volumen que "make ollama-up": no repite la descarga

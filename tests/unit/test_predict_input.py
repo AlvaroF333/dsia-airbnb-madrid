@@ -50,3 +50,9 @@ def test_load_json_records_errors(tmp_path):
         load_json_records(broken)
     with pytest.raises(DataLoadError):
         load_json_records(tmp_path / "no_existe.json")
+
+
+def test_missing_ids_take_their_position_and_given_ids_are_kept():
+    frame = validate_prediction_input([{**MINIMAL, "id": "mio"}, MINIMAL, {**MINIMAL, "id": 7}])
+
+    assert frame["id"].tolist() == ["mio", "1", "7"]

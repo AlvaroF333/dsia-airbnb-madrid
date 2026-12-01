@@ -38,3 +38,22 @@ jobs:
           grep -q '"ai_provider": "mock"' reports/run_metrics.json
       - name: El envoltorio de cron propaga el código de salida
         run: bash scripts/run_pipeline.sh --top-n 5 && tail -n 3 logs/pipeline.log
+
+  docker:
+    # La imagen de producción se construye, arranca y supera la prueba de humo
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construir la imagen
+        run: docker build -t airbnb-price:ci .
+      - name: Arrancar el contenedor (IA mock, como en producción)
+        run: docker run -d --name app -p 7860:7860 airbnb-price:ci
+      - name: Prueba de humo (health, predict, 400, explain, outliers y web)
+        run: python scripts/smoke_test.py http://127.0.0.1:7860 --retries 20 --delay 3
+      - name: Logs del contenedor
+        if: always()
+        run: docker logs app | tail -n 40

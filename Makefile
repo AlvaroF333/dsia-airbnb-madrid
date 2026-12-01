@@ -1,4 +1,4 @@
-.PHONY: setup lint format test cov download sample data tune train run all ollama-up ai-smoke hf-smoke
+.PHONY: setup lint format test cov download sample data tune train run all ollama-up ai-smoke hf-smoke \n	serve smoke reference docker-build docker-run up down deploy
 
 PY ?= python
 # Por defecto se trabaja con la muestra versionada; para los datos completos:
@@ -60,3 +60,38 @@ ai-smoke:
 
 hf-smoke:
 	$(PY) scripts/ai_smoke.py --provider hf
+
+# --- Proyecto III: API, web y despliegue ---------------------------------------------
+PORT ?= 8000
+URL ?= http://127.0.0.1:$(PORT)
+SPACE ?= AlvaroF333/airbnb-madrid
+
+# API REST + web en local (http://127.0.0.1:8000, documentación en /docs)
+serve:
+	$(PY) -m airbnb_price serve --port $(PORT)
+
+# Prueba de humo contra una URL (local, contenedor o producción)
+smoke:
+	$(PY) scripts/smoke_test.py $(URL)
+
+# Catálogo de barrios de la web (necesita la ingesta de los datos completos)
+reference:
+	$(PY) scripts/make_reference.py
+
+# Imagen de producción (IA mock) y contenedor en http://localhost:7860
+docker-build:
+	docker build -t airbnb-price:latest .
+
+docker-run:
+	docker run --rm -p 7860:7860 airbnb-price:latest
+
+# Pila completa con el LLM real (app + Ollama) en http://localhost:8000
+up:
+	docker compose up -d --build
+
+down:
+	docker compose down
+
+# Despliegue en Hugging Face Spaces (HF_TOKEN con permiso de escritura en .env)
+deploy:
+	$(PY) scripts/deploy_hf_space.py --space $(SPACE)

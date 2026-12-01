@@ -1,6 +1,7 @@
 """Punto de entrada de línea de comandos: ``python -m airbnb_price``.
 
-Comandos: ``info``, ``ingest``, ``tune``, ``train``, ``predict``, ``sentiment`` y ``run``.
+Comandos: ``info``, ``ingest``, ``tune``, ``train``, ``predict``, ``sentiment``, ``run`` y
+``serve`` (API y web).
 La CLI es una entrada fina: traduce argumentos y delega en el núcleo; no limpia
 datos ni llama a Hugging Face directamente.
 """
@@ -67,6 +68,10 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--reviews", type=Path, help="CSV de reseñas (por defecto, la muestra)")
     run.add_argument("--top-n", type=int, default=20, help="Alojamientos que enriquecer con IA")
     _add_max_error_rate(run)
+
+    serve = sub.add_parser("serve", help="Arranca la API REST y la web (FastAPI + uvicorn)")
+    serve.add_argument("--host", default="127.0.0.1", help="Interfaz (0.0.0.0 en un contenedor)")
+    serve.add_argument("--port", type=int, default=8000, help="Puerto (por defecto 8000)")
     return parser
 
 
@@ -186,6 +191,20 @@ def cmd_run(settings: Settings, args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_serve(settings: Settings, args: argparse.Namespace) -> int:
+    import uvicorn
+
+    # La app lee la configuración del entorno al arrancar (factory), igual que en Docker
+    uvicorn.run(
+        "airbnb_price.api.app:create_app",
+        factory=True,
+        host=args.host,
+        port=args.port,
+        log_level=settings.log_level.lower(),
+    )
+    return EXIT_OK
+
+
 COMMANDS = {
     "info": cmd_info,
     "ingest": cmd_ingest,
@@ -194,6 +213,7 @@ COMMANDS = {
     "predict": cmd_predict,
     "sentiment": cmd_sentiment,
     "run": cmd_run,
+    "serve": cmd_serve,
 }
 
 

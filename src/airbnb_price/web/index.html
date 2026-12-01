@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimador de precio · Airbnb Madrid</title>
+  <meta name="description" content="Estima el precio por noche de un alojamiento turístico en Madrid y explica los anuncios que se salen de mercado.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23257de0'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E€%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">€</span>
+      <div>
+        <h1>Estimador de precio · Airbnb Madrid</h1>
+        <p class="subtitle">Modelo propio de scikit-learn con 18.620 anuncios reales y un LLM que explica los que se salen de mercado</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="service-status" class="pill pill-muted" role="status">Comprobando el servicio…</span>
+      <a class="link" href="/docs" target="_blank" rel="noopener">API (/docs)</a>
+      <a class="link" href="https://github.com/AlvaroF333/dsia-airbnb-madrid" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" id="tab-estimar" aria-controls="panel-estimar" aria-selected="true">Estimar precio</button>
+    <button class="tab" role="tab" id="tab-mercado" aria-controls="panel-mercado" aria-selected="false">Mercado</button>
+    <button class="tab" role="tab" id="tab-operacion" aria-controls="panel-operacion" aria-selected="false">Operación</button>
+  </nav>
+
+  <main>
+    <!-- 1 · ESTIMAR PRECIO (anfitrión) ------------------------------------------------ -->
+    <section id="panel-estimar" class="panel" role="tabpanel" aria-labelledby="tab-estimar">
+      <p class="lead">¿Cuánto cobrar por noche? Describe el alojamiento: el modelo lo compara con lo que aprendió de 18.620 anuncios de Madrid. No hace falta que esté en Airbnb.</p>
+      <div class="grid-2">
+        <form id="estimate-form" class="card" novalidate>
+          <h2>El alojamiento</h2>
+          <div class="field">
+            <label for="f-barrio">Barrio</label>
+            <select id="f-barrio" required></select>
+            <small>Se usa el centro del barrio. Para afinar, pulsa en el mapa.</small>
+          </div>
+          <div id="estimate-map" class="map map-small" aria-label="Mapa para elegir la ubicación"></div>
+          <div class="row">
+            <div class="field">
+              <label for="f-room">Tipo</label>
+              <select id="f-room">
+                <option value="Entire home/apt">Vivienda entera</option>
+                <option value="Private room">Habitación privada</option>
+                <option value="Shared room">Habitación compartida</option>
+                <option value="Hotel room">Habitación de hotel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-property">Inmueble</label>
+              <select id="f-property"></select>
+            </div>
+          </div>
+          <div class="row row-4">
+            <div class="field"><label for="f-guests">Huéspedes</label><input id="f-guests" type="number" min="1" max="16" value="4" required></div>
+            <div class="field"><label for="f-bedrooms">Dormitorios</label><input id="f-bedrooms" type="number" min="0" max="20" value="2"></div>
+            <div class="field"><label for="f-beds">Camas</label><input id="f-beds" type="number" min="0" max="30" value="2"></div>
+            <div class="field"><label for="f-baths">Baños</label><input id="f-baths" type="number" min="0" max="10" step="0.5" value="1"></div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-minnights">Noches mínimas</label>
+              <input id="f-minnights" type="number" min="1" max="1125" value="2">
+              <small>Con 32 o más es alquiler de media estancia, mucho más barato por noche.</small>
+            </div>
+            <div class="field">
+              <label for="f-amenities">Servicios anunciados</label>
+              <input id="f-amenities" type="number" min="0" max="300" value="27">
+              <small id="amenities-hint">Wifi, cocina, secador… La mediana en Madrid es 27.</small>
+            </div>
+          </div>
+          <details class="more">
+            <summary>Reseñas y anfitrión (opcional)</summary>
+            <div class="row">
+              <div class="field"><label for="f-rating">Valoración media (0-5)</label><input id="f-rating" type="number" min="0" max="5" step="0.01" placeholder="4,7"></div>
+              <div class="field"><label for="f-nreviews">Nº de reseñas</label><input id="f-nreviews" type="number" min="0" placeholder="25"></div>
+            </div>
+            <label class="check"><input id="f-superhost" type="checkbox"> Superanfitrión</label>
+          </details>
+          <button type="submit" class="btn btn-primary" id="estimate-btn">Estimar precio</button>
+          <p id="estimate-error" class="error" role="alert" hidden></p>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="estimate-result" aria-live="polite">
+            <h2>Precio estimado</h2>
+            <p class="empty">Rellena el formulario y pulsa <strong>Estimar precio</strong>.</p>
+          </div>
+
+          <form id="compare-form" class="card" hidden novalidate>
+            <h2>¿Ya tienes un precio? Compáralo</h2>
+            <div class="field">
+              <label for="f-asking">Tu precio por noche (€)</label>
+              <input id="f-asking" type="number" min="1" max="10000" step="1" placeholder="180" required>
+            </div>
+            <div class="field">
+              <label for="f-reviews">Reseñas de tus huéspedes (opcional, una por línea, máximo 5)</label>
+              <textarea id="f-reviews" rows="3" placeholder="Piso muy limpio y bien situado, volveremos."></textarea>
+            </div>
+            <button type="submit" class="btn" id="compare-btn">Comparar y explicar con IA</button>
+            <p id="compare-error" class="error" role="alert" hidden></p>
+            <div id="compare-result" aria-live="polite"></div>
+          </form>
+
+          <details class="card api-call" id="last-call">
+            <summary>Ver la última llamada a la API</summary>
+            <p class="empty">Todavía no hay llamadas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · MERCADO (quien revisa anuncios) --------------------------------------------- -->
+    <section id="panel-mercado" class="panel" role="tabpanel" aria-labelledby="tab-mercado" hidden>
+      <p class="lead">¿Qué anuncios se salen de mercado? Resultados de la última ejecución del pipeline: precio anunciado frente a estimado y, para los más desviados, sentimiento de las reseñas y explicación del LLM.</p>
+      <div id="run-banner" class="banner">Cargando la última ejecución…</div>
+      <div id="market-tiles" class="tiles"></div>
+      <div class="grid-map">
+        <div class="card">
+          <div class="card-head">
+            <h2>Mapa de desviaciones</h2>
+            <div class="legend" id="map-legend"></div>
+          </div>
+          <div id="market-map" class="map map-large" aria-label="Mapa de alojamientos coloreados por desviación"></div>
+          <p class="note">Desviación = precio anunciado − precio estimado. Los 20 más desviados van con borde negro.</p>
+        </div>
+        <div class="card detail" id="outlier-detail">
+          <h2>Detalle</h2>
+          <p class="empty">Elige un anuncio de la tabla o del mapa.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Los 20 anuncios más desviados</h2>
+        <div class="table-wrap">
+          <table id="outliers-table" class="table">
+            <thead><tr><th>Barrio</th><th>Distrito</th><th class="num">Anunciado</th><th class="num">Estimado</th><th class="num">Desviación</th><th class="num">Sentimiento</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Por distrito</h2>
+        <div class="table-wrap">
+          <table id="districts-table" class="table">
+            <thead><tr><th>Distrito</th><th class="num">Anuncios</th><th class="num">Mediana anunciada</th><th class="num">Mediana estimada</th><th>Desviación media</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · OPERACIÓN ------------------------------------------------------------------- -->
+    <section id="panel-operacion" class="panel" role="tabpanel" aria-labelledby="tab-operacion" hidden>
+      <p class="lead">Salud del servicio, métricas de la API, del modelo y del pipeline, y logs recientes. Se actualiza cada 10 segundos.</p>
+      <div id="health-checks" class="tiles"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>API desde el arranque</h2>
+          <div id="api-tiles" class="tiles tiles-compact"></div>
+          <div class="table-wrap">
+            <table id="routes-table" class="table">
+              <thead><tr><th>Ruta</th><th class="num">Peticiones</th><th class="num">4xx</th><th class="num">5xx</th><th class="num">p50 (ms)</th><th class="num">p95 (ms)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Modelo</h2>
+          <p id="model-meta" class="note"></p>
+          <h3>MAE en test (€, menos es mejor)</h3>
+          <div id="model-bars" class="bars"></div>
+          <h3>MAE por tramo de precio (€)</h3>
+          <div id="range-bars" class="bars"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Última ejecución del pipeline</h2>
+          <p id="run-meta" class="note"></p>
+          <h3>Duración por etapa (s)</h3>
+          <div id="stage-bars" class="bars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Logs recientes</h2>
+            <span id="logs-updated" class="note"></span>
+          </div>
+          <ol id="logs" class="logs"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Datos: <a href="https://insideairbnb.com/get-the-data/" target="_blank" rel="noopener">Inside Airbnb</a> (CC BY 4.0), Madrid, 17 sep 2026 ·
+    Desarrollo de Soluciones de IA · Máster en IA Aplicada, ICAI-Comillas · Álvaro Figueroa
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
