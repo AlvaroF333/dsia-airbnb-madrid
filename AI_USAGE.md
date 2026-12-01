@@ -47,25 +47,3 @@ Registro del uso de IA en este proyecto, según la política de la asignatura.
 | Una afirmación inicial sobre el error en la periferia | **Corregida**: se calculó el error por distrito antes de redactar los límites del modelo |
 | `reviewer_id` y `reviewer_name` en la muestra de reseñas | **Eliminados**: son datos personales y no hacen falta |
 | Métricas, `model_card.md` y README | **Aceptados** tras comprobar que las cifras salen de `reports/model_metrics.json` |
-
-
-## 3. Proyecto III (API, web y despliegue)
-
-Lo construyó el asistente de programación **Claude Code** (modelo Claude Opus 5.5) el 1 dic 2026, a partir del enunciado del Proyecto III y del material del Tema 5, sobre la base del Proyecto II.
-
-**Qué generó el asistente:** la API FastAPI (`src/airbnb_price/api/`), la web (`src/airbnb_price/web/`), el catálogo de barrios (`data/catalog.py` y `scripts/make_reference.py`), el `Dockerfile`, `docker-compose.yml`, `requirements-prod.txt`, los scripts de prueba de humo y despliegue, los workflows de CI/CD, los tests nuevos y esta documentación.
-
-**Decisiones de diseño tomadas en esta fase:**
-
-| Opción | Decisión y motivo |
-| --- | --- |
-| Web en Streamlit (proceso aparte) | **Rechazada**. Se eligió HTML + JS servido por la propia API: un solo proceso y una sola URL, y la web consume los mismos endpoints que cualquier cliente |
-| `POST /predict` que acepta un objeto o una lista | **Rechazada**: los errores de validación salían duplicados y confusos. Se separó en `/predict` y `/predict/batch` |
-| `/health` con 503 ante cualquier fallo | **Matizada**: 503 solo sin modelo; con la IA o el catálogo caídos, 200 y `degraded`, porque el precio sigue funcionando |
-| Teselas de CARTO para los mapas | **Rechazadas** al revisar las capturas: ahora piden clave de API. Se usan las de OpenStreetMap |
-| LLM real en producción | **Descartado** en el plan gratuito (CPU, 20-30 s por explicación). Se muestra una ejecución real versionada y la IA en vivo es `mock`, etiquetada |
-| Reentrenar el modelo | **No**: el Proyecto III no lo pedía. Se mantiene el v0.3.0 y la imagen fija la misma versión de scikit-learn |
-
-**Comprobaciones hechas:** 218 tests y un 98,1 % de cobertura en local. Prueba de humo superada contra el servidor local, el contenedor de producción y la pila con Ollama. Revisión visual de las tres pantallas con capturas de Chrome. Los tests nuevos encontraron un fallo del Proyecto II en los `id` de las predicciones por lotes, ya corregido.
-
-**Revisión de Alvaro:** [CONFIRMAR: qué revisó, cambió o rechazó Alvaro de esta fase].
