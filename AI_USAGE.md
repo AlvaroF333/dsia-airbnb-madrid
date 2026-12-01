@@ -14,6 +14,12 @@ Registro del uso de IA en este proyecto, según la política de la asignatura.
 
 **Evidencia (23 nov 2026).** `make ai-smoke` clasifica bien 4 reseñas de prueba (positiva → 1,00, negativas → 0,05, neutra → 0,50) y genera una explicación en español (`reports/ai_smoke_ollama.json`). `AI_PROVIDER=ollama python -m airbnb_price run` enriqueció 20 de 20 alojamientos con 0 errores (`reports/run_metrics.json` y `reports/report.md`).
 
+**Evidencia del Proyecto III (1 dic 2026).**
+
+- Nueva ejecución real con Ollama sobre la muestra: 20 de 20 alojamientos enriquecidos, 35 llamadas, 0 errores y 285,6 s de IA. Está versionada en `data/demo/` y es la que muestra la web en producción.
+- La API con `AI_PROVIDER=ollama` (`python -m airbnb_price serve` y `docker compose up`) superó `scripts/smoke_test.py`, con `POST /explain` respondido por `ollama`.
+- En producción (Hugging Face Spaces, solo CPU) la IA en vivo es `mock`, y cada respuesta lo indica en `provider`. El motivo está en el README, sección 6.
+
 **Límite.** Con un modelo tan pequeño, las explicaciones son correctas pero genéricas. Se puede usar uno mayor con `OLLAMA_MODEL`.
 
 ## 2. Asistente de programación
@@ -42,3 +48,24 @@ Registro del uso de IA en este proyecto, según la política de la asignatura.
 | `reviewer_id` y `reviewer_name` en la muestra de reseñas | **Eliminados**: son datos personales y no hacen falta |
 | Métricas, `model_card.md` y README | **Aceptados** tras comprobar que las cifras salen de `reports/model_metrics.json` |
 
+
+## 3. Proyecto III (API, web y despliegue)
+
+Lo construyó el asistente de programación **Claude Code** (modelo Claude Opus 5.5) el 1 dic 2026, a partir del enunciado del Proyecto III y del material del Tema 5, sobre la base del Proyecto II.
+
+**Qué generó el asistente:** la API FastAPI (`src/airbnb_price/api/`), la web (`src/airbnb_price/web/`), el catálogo de barrios (`data/catalog.py` y `scripts/make_reference.py`), el `Dockerfile`, `docker-compose.yml`, `requirements-prod.txt`, los scripts de prueba de humo y despliegue, los workflows de CI/CD, los tests nuevos y esta documentación.
+
+**Decisiones de diseño tomadas en esta fase:**
+
+| Opción | Decisión y motivo |
+| --- | --- |
+| Web en Streamlit (proceso aparte) | **Rechazada**. Se eligió HTML + JS servido por la propia API: un solo proceso y una sola URL, y la web consume los mismos endpoints que cualquier cliente |
+| `POST /predict` que acepta un objeto o una lista | **Rechazada**: los errores de validación salían duplicados y confusos. Se separó en `/predict` y `/predict/batch` |
+| `/health` con 503 ante cualquier fallo | **Matizada**: 503 solo sin modelo; con la IA o el catálogo caídos, 200 y `degraded`, porque el precio sigue funcionando |
+| Teselas de CARTO para los mapas | **Rechazadas** al revisar las capturas: ahora piden clave de API. Se usan las de OpenStreetMap |
+| LLM real en producción | **Descartado** en el plan gratuito (CPU, 20-30 s por explicación). Se muestra una ejecución real versionada y la IA en vivo es `mock`, etiquetada |
+| Reentrenar el modelo | **No**: el Proyecto III no lo pedía. Se mantiene el v0.3.0 y la imagen fija la misma versión de scikit-learn |
+
+**Comprobaciones hechas:** 218 tests y un 98,1 % de cobertura en local. Prueba de humo superada contra el servidor local, el contenedor de producción y la pila con Ollama. Revisión visual de las tres pantallas con capturas de Chrome. Los tests nuevos encontraron un fallo del Proyecto II en los `id` de las predicciones por lotes, ya corregido.
+
+**Revisión de Alvaro:** [CONFIRMAR: qué revisó, cambió o rechazó Alvaro de esta fase].
