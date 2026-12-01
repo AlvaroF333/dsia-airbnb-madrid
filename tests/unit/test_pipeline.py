@@ -1,3 +1,6 @@
+import math
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -5,7 +8,11 @@ from airbnb_price.ai.mock import MockClient
 from airbnb_price.exceptions import AIClientError
 from airbnb_price.pipeline import (
     MAX_CONSECUTIVE_AI_ERRORS,
+    AIStats,
+    display_path,
     enrich,
+    explain_context,
+    explain_one,
     reviews_by_listing,
     select_outliers,
 )
@@ -36,9 +43,9 @@ def predictions():
             "barrio": ["Sol"] * 4,
             "precio": [100.0, 300.0, 50.0, 120.0],
             "precio_estimado": [100.0, 100.0, 150.0, 100.0],
-            "room_type": ["Entire home/apt"] * 4,
-            "accommodates": [2] * 4,
-            "review_scores_rating": [4.5] * 4,
+            "tipo": ["Entire home/apt"] * 4,
+            "capacidad": [2] * 4,
+            "valoracion": [4.5] * 4,
         }
     )
     frame["desviacion"] = frame["precio"] - frame["precio_estimado"]
@@ -97,3 +104,62 @@ def test_enrich_degrades_and_stops_after_consecutive_errors(predictions):
     assert stats.disabled
     assert client.calls == MAX_CONSECUTIVE_AI_ERRORS
     assert stats.error_types == {"AIClientError": MAX_CONSECUTIVE_AI_ERRORS}
+
+
+class RecordingClient(MockClient):
+    """Mock que guarda el último contexto recibido por ``explain``."""
+
+    def explain(self, context):
+        self.context = context
+        return super().explain(context)
+
+
+def test_explain_one_counts_calls_and_averages_sentiment():
+    row = {"barrio": "Sol", "tipo": "Private room", "capacidad": 2, "valoracion": 4.8}
+    row |= {"precio": 300.0, "precio_estimado": 100.0, "desviacion": 200.0}
+    stats = AIStats()
+    client = RecordingClient()
+
+    sentiment, explanation = explain_one(row, ["Genial", "Horrible"], client, stats)
+
+    assert sentiment == 0.5
+    assert explanation.startswith("[mock]")
+    assert stats.calls == 2
+    assert client.context["accommodates"] == 2
+    assert client.context["n_resenas_analizadas"] == 2
+
+
+def test_explain_one_without_reviews_only_explains():
+    row = {"precio": 80.0, "precio_estimado": 100.0, "desviacion": -20.0}
+    stats = AIStats()
+
+    sentiment, _ = explain_one(row, [], MockClient(), stats)
+
+    assert sentiment is None
+    assert stats.calls == 1
+
+
+def test_explain_one_lets_ai_errors_through():
+    with pytest.raises(AIClientError):
+        explain_one(
+            {"precio": 1, "precio_estimado": 1, "desviacion": 0}, [], FailingClient(), AIStats()
+        )
+
+
+def test_explain_context_replaces_nan_with_none():
+    row = {"barrio": "Sol", "valoracion": math.nan, "capacidad": None}
+    row |= {"precio": 120.0, "precio_estimado": 100.0, "desviacion": 20.0}
+
+    context = explain_context(row, None, 0)
+
+    assert context["valoracion_media"] is None
+    assert context["accommodates"] is None
+    assert context["barrio"] == "Sol"
+
+
+def test_display_path_is_relative_inside_home(tmp_path):
+    inside = tmp_path / "data" / "sample" / "x.csv"
+
+    assert display_path(inside, tmp_path) == "data/sample/x.csv"
+    outside = Path(tmp_path.anchor) / "otra" / "y.csv"
+    assert display_path(outside, tmp_path) == str(outside)

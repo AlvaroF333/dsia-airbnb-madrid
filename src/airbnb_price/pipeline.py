@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -33,9 +34,17 @@ logger = logging.getLogger("airbnb_price.pipeline")
 
 REVIEWS_PER_LISTING = 5
 MAX_CONSECUTIVE_AI_ERRORS = 3
+# Contrato de salida de ``predictions.csv``. Desde la v1.0.0 incluye ubicación, tipo,
+# capacidad y valoración: los usa el panel web (mapa) y la explicación en vivo de la API.
 PREDICTION_COLUMNS = (
     "id",
     "barrio",
+    "distrito",
+    "tipo",
+    "capacidad",
+    "valoracion",
+    "latitud",
+    "longitud",
     "precio",
     "precio_estimado",
     "desviacion",
@@ -71,6 +80,17 @@ class AIStats:
             )
 
 
+def display_path(path: Path, home: Path) -> str:
+    """Ruta relativa a ``home`` si está dentro (con ``/``); si no, tal cual.
+
+    Así ``run_metrics.json`` no guarda rutas absolutas de la máquina de quien lo ejecuta.
+    """
+    try:
+        return Path(path).resolve().relative_to(Path(home).resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def select_outliers(frame: pd.DataFrame, top_n: int) -> pd.Index:
     """Índices de los ``top_n`` alojamientos con mayor desviación absoluta (desempate por id)."""
     order = frame.assign(_abs=frame["desviacion"].abs()).sort_values(
@@ -88,18 +108,44 @@ def reviews_by_listing(reviews: pd.DataFrame | None, ids: set[str]) -> dict[str,
     return grouped.groupby("listing_id")["comments"].apply(list).to_dict()
 
 
-def _explain_context(row: pd.Series, sentiment: float | None, n_reviews: int) -> dict:
+def _clean(value: object) -> object:
+    """``None`` en lugar de NaN, para que el prompt no muestre "nan"."""
+    return None if value is None or (not isinstance(value, str) and pd.isna(value)) else value
+
+
+def explain_context(
+    row: Mapping[str, object], sentiment: float | None, n_reviews: int
+) -> dict[str, object]:
+    """Datos de un alojamiento que recibe el LLM (columnas de :data:`PREDICTION_COLUMNS`)."""
     return {
-        "barrio": row.get("barrio"),
-        "tipo": row.get("room_type"),
-        "accommodates": row.get("accommodates"),
+        "barrio": _clean(row.get("barrio")),
+        "tipo": _clean(row.get("tipo")),
+        "accommodates": _clean(row.get("capacidad")),
         "precio": row["precio"],
         "precio_estimado": row["precio_estimado"],
         "desviacion": row["desviacion"],
-        "valoracion_media": row.get("review_scores_rating"),
+        "valoracion_media": _clean(row.get("valoracion")),
         "sentimiento_resenas": sentiment,
         "n_resenas_analizadas": n_reviews,
     }
+
+
+def explain_one(
+    row: Mapping[str, object], reviews: Sequence[str], client: AIClient, stats: AIStats
+) -> tuple[float | None, str]:
+    """Sentimiento medio de las reseñas (``None`` si no hay) y explicación de un alojamiento.
+
+    La usan el pipeline y la API. Cuenta las llamadas en ``stats`` y deja pasar
+    ``AIClientError``: cada llamador decide cómo degradar.
+    """
+    sentiment = None
+    if reviews:
+        stats.calls += 1
+        results = client.sentiment(list(reviews))
+        sentiment = round(sum(r.score for r in results) / len(results), 4)
+    stats.calls += 1
+    explanation = client.explain(explain_context(row, sentiment, len(reviews)))
+    return sentiment, explanation
 
 
 def enrich(
@@ -112,14 +158,8 @@ def enrich(
             break
         row = frame.loc[index]
         reviews = texts.get(str(row["id"]), [])
-        sentiment = None
         try:
-            if reviews:
-                stats.calls += 1
-                results = client.sentiment(reviews)
-                sentiment = round(sum(r.score for r in results) / len(results), 4)
-            stats.calls += 1
-            explanation = client.explain(_explain_context(row, sentiment, len(reviews)))
+            sentiment, explanation = explain_one(row, reviews, client, stats)
         except AIClientError as exc:
             stats.record_error(exc)
             logger.warning("ai_error id=%s error=%s", row["id"], type(exc).__name__)
@@ -168,11 +208,16 @@ def run_pipeline(
         {
             "id": listings["id"].astype(str),
             "barrio": listings["neighbourhood_cleansed"],
+            "distrito": listings["neighbourhood_group_cleansed"],
+            "tipo": listings["room_type"],
+            "capacidad": pd.to_numeric(listings["accommodates"], errors="coerce"),
+            "valoracion": pd.to_numeric(listings["review_scores_rating"], errors="coerce"),
+            "latitud": pd.to_numeric(listings["latitude"], errors="coerce"),
+            "longitud": pd.to_numeric(listings["longitude"], errors="coerce"),
             "precio": listings["price"].astype(float),
             "precio_estimado": predict(model, listings),
         }
     )
-    frame = frame.join(listings[["room_type", "accommodates", "review_scores_rating"]])
     frame["desviacion"] = (frame["precio"] - frame["precio_estimado"]).round(2)
     frame["modelo_version"] = meta.get("modelo_version", "desconocida")
     for column in ("sentimiento", "n_resenas", "explicacion", "provider", "model"):
@@ -193,9 +238,11 @@ def run_pipeline(
     predictions_path = settings.reports_dir / "predictions.csv"
     frame[list(PREDICTION_COLUMNS)].to_csv(predictions_path, index=False, encoding="utf-8")
     enriched = int(frame["explicacion"].notna().sum())
+    generated_at = datetime.now(UTC).isoformat(timespec="seconds")
     metrics = {
-        "input": str(input_path),
-        "reviews": str(reviews_path) if reviews_path else None,
+        "generado_en": generated_at,
+        "input": display_path(input_path, settings.home),
+        "reviews": display_path(reviews_path, settings.home) if reviews_path else None,
         "filas_entrada": ingest_metrics["rows_in"],
         "filas_predichas": len(frame),
         "top_n": top_n,
@@ -220,7 +267,6 @@ def run_pipeline(
         json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     report_path = settings.reports_dir / "report.md"
-    generated_at = datetime.now(UTC).isoformat(timespec="seconds")
     report_path.write_text(
         render_report(frame, outliers, metrics, meta, generated_at), encoding="utf-8"
     )
