@@ -1,0 +1,23 @@
+# Solo entra en la imagen lo que copia el Dockerfile; esto acelera el build y evita secretos
+.env
+.env.*
+.git
+.github
+.venv
+venv
+.vscode
+.claude
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+cache
+logs
+reports
+data/raw
+data/processed
+tests
+docs
+src/*.egg-info
