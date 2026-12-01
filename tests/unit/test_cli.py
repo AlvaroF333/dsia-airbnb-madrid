@@ -37,3 +37,14 @@ def test_command_is_required():
         main([])
 
     assert exc_info.value.code == 2
+
+
+def test_serve_starts_uvicorn_with_the_app_factory(monkeypatch):
+    calls = {}
+    monkeypatch.setattr("uvicorn.run", lambda app, **kwargs: calls.update(app=app, **kwargs))
+
+    assert main(["serve", "--port", "9000"]) == 0
+
+    assert calls["app"] == "airbnb_price.api.app:create_app"
+    assert calls["factory"] is True
+    assert (calls["host"], calls["port"]) == ("127.0.0.1", 9000)
