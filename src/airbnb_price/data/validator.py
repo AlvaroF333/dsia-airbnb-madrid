@@ -125,9 +125,9 @@ def validate_prediction_input(records: list[dict]) -> pd.DataFrame:
     for column in PREDICT_OPTIONAL:
         if column not in frame.columns:
             frame[column] = None
-    if "id" not in frame.columns or frame["id"].isna().any():
-        frame["id"] = [str(i) for i in range(len(frame))]
-    frame["id"] = frame["id"].astype(str)
+    # Sin id, cada alojamiento toma su posición en la lista; los que traen id lo conservan
+    ids = frame["id"] if "id" in frame.columns else [None] * len(frame)
+    frame["id"] = [str(i) if pd.isna(value) else str(value) for i, value in enumerate(ids)]
 
     accommodates = pd.to_numeric(frame["accommodates"], errors="coerce")
     latitude = pd.to_numeric(frame["latitude"], errors="coerce")
