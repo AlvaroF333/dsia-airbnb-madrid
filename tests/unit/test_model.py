@@ -60,6 +60,8 @@ def test_run_train_writes_model_meta_and_metrics(model_dir):
     assert meta["n_filas"] == 300
     metrics = json.loads((model_dir / "reports" / "model_metrics.json").read_text())
     assert metrics["modelo"] == meta["metricas_test"]
+    # La copia junto al modelo (la que sirve la API) es idéntica
+    assert json.loads((model_dir / "models" / "model_metrics.json").read_text()) == metrics
 
 
 def test_load_saved_model_and_predict(model_dir, synthetic_listings):
