@@ -4,7 +4,7 @@ Solo usa la biblioteca estándar, así que sirve en local, en CI y contra produc
 
     python scripts/smoke_test.py                                  # http://127.0.0.1:8000
     python scripts/smoke_test.py http://localhost:7860
-    python scripts/smoke_test.py https://<usuario>-<space>.hf.space --retries 30
+    python scripts/smoke_test.py https://dsia-airbnb-madrid.onrender.com --retries 12
 
 Termina con 0 si todo va bien y con 1 en cuanto falla una comprobación.
 ``--retries`` espera a que el servicio arranque (por ejemplo, tras un despliegue).

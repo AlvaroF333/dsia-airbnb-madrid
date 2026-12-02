@@ -1,0 +1,18 @@
+# Despliegue en Render (plan gratuito) como Blueprint: Render lee este fichero del repo,
+# construye el Dockerfile y vuelve a desplegar en cada push a main.
+#   render.com → New → Blueprint → repositorio AlvaroF333/dsia-airbnb-madrid → Apply
+services:
+  - type: web
+    name: dsia-airbnb-madrid
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: AI_PROVIDER
+        value: mock
+      - key: LOG_LEVEL
+        value: INFO

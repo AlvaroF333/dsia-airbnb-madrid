@@ -18,7 +18,7 @@ Registro del uso de IA en este proyecto, según la política de la asignatura.
 
 - Nueva ejecución real con Ollama sobre la muestra: 20 de 20 alojamientos enriquecidos, 35 llamadas, 0 errores y 285,6 s de IA. Está versionada en `data/demo/` y es la que muestra la web en producción.
 - La API con `AI_PROVIDER=ollama` (`python -m airbnb_price serve` y `docker compose up`) superó `scripts/smoke_test.py`, con `POST /explain` respondido por `ollama`.
-- En producción (Hugging Face Spaces, solo CPU) la IA en vivo es `mock`, y cada respuesta lo indica en `provider`. El motivo está en el README, sección 6.
+- En producción (Render, plan gratuito con 512 MB y 0,1 CPU) la IA en vivo es `mock`, y cada respuesta lo indica en `provider`. El motivo está en el README, sección 6.
 
 **Límite.** Con un modelo tan pequeño, las explicaciones son correctas pero genéricas. Se puede usar uno mayor con `OLLAMA_MODEL`.
 
@@ -47,3 +47,10 @@ Registro del uso de IA en este proyecto, según la política de la asignatura.
 | Una afirmación inicial sobre el error en la periferia | **Corregida**: se calculó el error por distrito antes de redactar los límites del modelo |
 | `reviewer_id` y `reviewer_name` en la muestra de reseñas | **Eliminados**: son datos personales y no hacen falta |
 | Métricas, `model_card.md` y README | **Aceptados** tras comprobar que las cifras salen de `reports/model_metrics.json` |
+
+## 3. Proyecto III (API, web y despliegue)
+
+- **Herramienta:** Claude Code (asistente de programación), dirigido por Alvaro a partir del enunciado del Proyecto III y del material del Tema 5.
+- **Qué generó:** la API FastAPI (`src/airbnb_price/api/`), la web (`src/airbnb_price/web/`), el catálogo de barrios, el `Dockerfile` y `docker-compose.yml`, los scripts de prueba de humo y de despliegue, los workflows de CI/CD, los tests nuevos y la documentación.
+- **Cómo se comprobó:** 218 tests (98,1 % de cobertura), prueba de humo contra el servidor local, el contenedor y la pila con Ollama, y revisión de las pantallas con capturas. Esa revisión llevó a cambiar el mapa de CARTO, que ahora pide clave, por OpenStreetMap.
+- **Decisiones:** web servida por la propia API en lugar de Streamlit (un proceso, una URL); despliegue en Render, porque Hugging Face pasó a exigir PRO para los Spaces de Docker; en producción, IA en vivo `mock` y etiquetada, junto a una ejecución real con Ollama versionada, porque el plan gratuito (512 MB, 0,1 CPU) no admite un LLM.

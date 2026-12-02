@@ -1,4 +1,4 @@
-.PHONY: setup lint format test cov download sample data tune train run all ollama-up ai-smoke hf-smoke \n	serve smoke reference docker-build docker-run up down deploy
+.PHONY: setup lint format test cov download sample data tune train run all ollama-up ai-smoke hf-smoke \n	serve smoke smoke-prod reference docker-build docker-run up down deploy-hf
 
 PY ?= python
 # Por defecto se trabaja con la muestra versionada; para los datos completos:
@@ -64,7 +64,8 @@ hf-smoke:
 # --- Proyecto III: API, web y despliegue ---------------------------------------------
 PORT ?= 8000
 URL ?= http://127.0.0.1:$(PORT)
-SPACE ?= AlvaroF333/airbnb-madrid
+SPACE ?= ALVAROacn/airbnb-madrid
+PROD_URL ?= https://dsia-airbnb-madrid.onrender.com
 
 # API REST + web en local (http://127.0.0.1:8000, documentación en /docs)
 serve:
@@ -92,6 +93,10 @@ up:
 down:
 	docker compose down
 
-# Despliegue en Hugging Face Spaces (HF_TOKEN con permiso de escritura en .env)
-deploy:
+# Producción en Render: se despliega solo en cada push a main (render.yaml). Comprobación:
+smoke-prod:
+	$(PY) scripts/smoke_test.py $(PROD_URL) --retries 12
+
+# Alternativa: Hugging Face Spaces (requiere PRO para Docker; HF_TOKEN de escritura en .env)
+deploy-hf:
 	$(PY) scripts/deploy_hf_space.py --space $(SPACE)

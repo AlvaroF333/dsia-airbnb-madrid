@@ -1,0 +1,22 @@
+name: production-smoke
+
+# Prueba de humo contra producción (Render). Render vuelve a desplegar solo en cada push a
+# main (render.yaml); este workflow comprueba después que la URL pública responde bien.
+# Se lanza a mano: Actions → production-smoke → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL de producción
+        default: https://dsia-airbnb-madrid.onrender.com
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prueba de humo (el plan gratuito tarda hasta un minuto en despertar)
+        run: python scripts/smoke_test.py "${{ inputs.url }}" --retries 12 --delay 10

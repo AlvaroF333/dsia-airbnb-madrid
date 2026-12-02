@@ -6,11 +6,11 @@ Estima el precio por noche de un alojamiento turístico en Madrid con un modelo 
 
 | | |
 | --- | --- |
-| **Aplicación en producción** | `PENDIENTE_URL_PRODUCCION` |
-| Documentación de la API | `PENDIENTE_URL_PRODUCCION/docs` |
+| **Aplicación en producción** | <https://dsia-airbnb-madrid.onrender.com> (plan gratuito: si lleva un rato sin visitas, tarda en torno a un minuto en despertar) |
+| Documentación de la API | <https://dsia-airbnb-madrid.onrender.com/docs> |
 | Código | <https://github.com/AlvaroF333/dsia-airbnb-madrid> |
 
-> **Estado (v1.0.0):** flujo completo de extremo a extremo: ingesta → procesamiento → modelo y LLM → **API FastAPI** → **web con tres pantallas** (estimar, mercado y operación) → **imagen Docker** desplegada en Hugging Face Spaces. 218 tests con un 98,1 % de cobertura, y la CI construye la imagen y le pasa una prueba de humo. El modelo es el v0.3.0 del Proyecto II (MAE 47,25 €), sin cambios.
+> **Estado (v1.0.0):** flujo completo de extremo a extremo: ingesta → procesamiento → modelo y LLM → **API FastAPI** → **web con tres pantallas** (estimar, mercado y operación) → **imagen Docker** desplegada en Render. 218 tests con un 98,1 % de cobertura, y la CI construye la imagen y le pasa una prueba de humo. El modelo es el v0.3.0 del Proyecto II (MAE 47,25 €), sin cambios.
 
 ## Arquitectura
 
@@ -73,7 +73,8 @@ La web funciona nada más clonar: el modelo, el catálogo de barrios y una ejecu
 | `make docker-build` | `docker build -t airbnb-price:latest .` | Imagen de producción |
 | `make docker-run` | `docker run --rm -p 7860:7860 airbnb-price:latest` | Contenedor en <http://localhost:7860> |
 | `make up` / `make down` | `docker compose up -d --build` / `docker compose down` | Pila completa con el LLM real |
-| `make deploy` | `python scripts/deploy_hf_space.py --space AlvaroF333/airbnb-madrid` | Despliegue en Hugging Face Spaces |
+| (push a `main`) | — | Despliegue en Render: se hace solo, según `render.yaml` |
+| `make smoke URL=https://dsia-airbnb-madrid.onrender.com` | `python scripts/smoke_test.py https://dsia-airbnb-madrid.onrender.com --retries 12` | Prueba de humo contra producción |
 | `make ollama-up` | ver `Makefile` | Ollama suelto en Docker (para la CLI) |
 | `make reference` | `python scripts/make_reference.py` | Regenera el catálogo de barrios |
 
@@ -190,7 +191,7 @@ El resto del proyecto solo conoce el `Protocol` `AIClient` (`ai/base.py`), con `
 
 Las dos implementaciones reales comparten el prompt (dos frases en español, solo con datos del alojamiento), la normalización del sentimiento a 0..1 y la política de reintentos (solo ante timeout, 429 y 5xx). Los logs registran proveedor, modelo y latencia, nunca el texto ni el token. Detalle y evidencias en [`AI_USAGE.md`](AI_USAGE.md).
 
-**Por qué la IA en vivo de producción es `mock`.** En local, `qwen2.5:1.5b` ya tarda entre 20 y 30 s por explicación (medido), y el plan gratuito de Hugging Face Spaces solo da CPU. La API de Hugging Face pide crédito de pago (402). Para no simular un LLM real que no existe, en producción:
+**Por qué la IA en vivo de producción es `mock`.** El plan gratuito de Render da 512 MB de RAM y 0,1 CPU: no cabe ni el modelo `qwen2.5:1.5b` (~1 GB), que además ya tarda entre 20 y 30 s por explicación en local (medido). La API de Hugging Face pide crédito de pago (402). Para no simular un LLM real que no existe, en producción:
 
 - la pantalla **Mercado** muestra la ejecución **real** del 1 dic 2026 con Ollama (`data/demo/`: 20 de 20 enriquecidos, 35 llamadas, 0 errores), etiquetada con su proveedor;
 - las explicaciones **en vivo** salen del proveedor configurado, y la respuesta lo dice (`provider: mock`).
@@ -203,15 +204,17 @@ Con `docker compose up` se levanta la misma aplicación con Ollama y todo es en 
 
 **Pila completa con el LLM real** (`docker-compose.yml`): servicios `app` y `ollama`, más `ollama-pull`, que descarga el modelo una vez y termina. Se levanta con `docker compose up -d --build` y queda en <http://localhost:8000>.
 
-**Producción: Hugging Face Spaces** (Docker, plan gratuito con CPU). Pasos:
+**Producción: Render** (plan gratuito: 512 MB de RAM y 0,1 CPU; la app usa unos 140 MB). `render.yaml` describe el servicio como *Blueprint*:
 
-1. **Build**: `python scripts/deploy_hf_space.py --space AlvaroF333/airbnb-madrid` sube al Space solo lo que necesita el `Dockerfile`, con un README que lleva la cabecera de Spaces (`sdk: docker`, `app_port: 7860`). Hugging Face construye la imagen.
-2. **Variables de entorno**: ninguna obligatoria. Por defecto, `AI_PROVIDER=mock`. Los secretos, si hicieran falta, van en *Settings → Variables and secrets* del Space, nunca en la imagen.
-3. **Arranque**: lo hace la plataforma con el `CMD` del `Dockerfile`, en el puerto 7860.
-4. **Smoke**: `python scripts/smoke_test.py <URL> --retries 30` comprueba health, predicción, un 400, explicación, anuncios desviados y la web.
-5. **Rollback**: `git checkout <tag anterior>` y volver a desplegar. El Space guarda además el historial de cada despliegue.
+1. **Build**: Render construye el `Dockerfile` en cada push a `main` (`autoDeploy`). La primera vez: render.com → *New → Blueprint* → este repositorio → *Apply*.
+2. **Variables de entorno**: `AI_PROVIDER=mock` y `LOG_LEVEL=INFO`, en `render.yaml`. Los secretos, si hicieran falta, van en el panel de Render, nunca en la imagen ni en el repositorio.
+3. **Arranque**: el `CMD` del `Dockerfile` escucha en el `PORT` que asigna Render. Render no da por bueno el despliegue hasta que `/health` responde (`healthCheckPath`).
+4. **Smoke**: `python scripts/smoke_test.py https://dsia-airbnb-madrid.onrender.com --retries 12` comprueba health, predicción, un 400, explicación, anuncios desviados y la web. También desde GitHub: *Actions → production-smoke → Run workflow*.
+5. **Rollback**: en el panel de Render, *Rollback* a un despliegue anterior, o `git revert` y push.
 
-**CI/CD.** `.github/workflows/deploy.yml` hace los pasos 1 y 4 a mano (*Run workflow*) o al publicar un tag `vX.Y.Z`. Necesita el secreto `HF_TOKEN` y la variable `HF_SPACE` en *Settings → Secrets and variables → Actions*. Es un plan gratuito: el Space se duerme tras un tiempo sin visitas y la primera petición lo despierta en unos segundos.
+El plan gratuito se duerme tras 15 minutos sin visitas y la primera petición tarda en torno a un minuto en despertarlo: conviene abrir la URL un rato antes de una demo.
+
+**Alternativa: Hugging Face Spaces.** `scripts/deploy_hf_space.py` sube la misma imagen a un Space de Docker. Desde diciembre de 2026, Hugging Face exige una suscripción PRO para los Spaces de Docker en CPU básica (responde 402), por eso no es el despliegue principal.
 
 ## Tests y calidad
 

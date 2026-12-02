@@ -1,4 +1,7 @@
-"""Despliega la imagen Docker en un Space de Hugging Face (plan gratuito, CPU básica).
+"""Despliega la imagen Docker en un Space de Hugging Face (alternativa a Render).
+
+Desde diciembre de 2026, Hugging Face exige PRO para los Spaces de Docker en CPU básica
+(responde 402 al crearlos). El despliegue principal es Render (``render.yaml``).
 
 Sube al Space solo lo que necesita el ``Dockerfile`` y un README con la cabecera que
 pide Hugging Face (``sdk: docker``, ``app_port: 7860``). Hugging Face construye la
